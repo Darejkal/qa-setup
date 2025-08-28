@@ -1,0 +1,132 @@
+.custom-tree .p-tree-container {
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+// .custom-tree {
+//   .p-tree-container {
+//     max-height: 200px;
+//     height: 100%;
+//     overflow-y: auto;
+//     // height: 200px;
+//     overflow-x: hidden;
+//     scrollbar-color: #5cbbd9 #e9f8fc;
+//     scrollbar-width: thin;
+//     font-size: 15px;
+//     font-weight: 500;
+//     color: #333335;
+//     ::-webkit-scrollbar {
+//       width: 10px;
+//     }
+
+//     /* Track */
+//     ::-webkit-scrollbar-track {
+//       background: #f1f1f1;
+//     }
+
+//     /* Handle */
+//     ::-webkit-scrollbar-thumb {
+//       background: #888;
+//     }
+
+//     /* Handle on hover */
+//     ::-webkit-scrollbar-thumb:hover {
+//       background: #555;
+//     }
+//   }
+// }
+
+.text-body {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333335;
+}
+
+.custom_table {
+  font-size: 13.8px;
+  font-family: sans-serif;
+
+  .p-treetable .p-treetable-thead > tr > th {
+    padding: 0 !important;
+    font-size: 13.8px;
+  }
+  .p-treetable .p-treetable-tbody > tr > td {
+    padding: 0 !important;
+  }
+  .p-treetable-table {
+    color: #333335 !important;
+  }
+  thead > tr {
+    th {
+      padding: 12px !important;
+    }
+  }
+  tbody > tr > td:first-child {
+    display: flex;
+  }
+  tbody > tr {
+    border-bottom: 1px solid #f3f3f3;
+    td {
+      padding: 4px 12px !important;
+      color: #333335;
+    }
+  }
+}
+.add-scroll1 {
+  .p-treetable-scrollable-body {
+    overflow-y: auto;
+    height: 65vh;
+    overflow-x: hidden;
+    scrollbar-color: #5cbbd9 #e9f8fc;
+    scrollbar-width: thin;
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+  
+    /* Track */
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+    }
+  
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+  }
+  
+}
+.custom-dialog {
+  .modal-body {
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1366px) {
+  .custom-dialog .modal-body {
+    max-height: calc(100vh - 200px);
+  }
+}
+.text-underline {
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.custom-case-dialog {
+  .modal-body {
+    // max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #5cbbd9 #e9f8fc;
+  }
+  @media (max-height: 768px) {
+    .modal-body {
+      max-height: 60vh; 
+    }
+  }
+}

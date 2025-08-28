@@ -1,0 +1,363 @@
+import { PATH_NAME } from "configs/index";
+import { USER_ROLE } from "configs/index";
+
+export const DASHBOARD_ITEM = {
+  icon: <i className="side-menu__icon bx bx-home"></i>,
+  type: "link",
+  Name: "",
+  active: false,
+  selected: false,
+  title: "Dashboards",
+  badge: "",
+  badgetxt: "",
+  class: "badge bg-warning-transparent ms-2",
+  path: PATH_NAME.DASHBOARD,
+};
+
+export const MENUITEMS = [
+  {
+    menutitle: "DASHBOARDS",
+    Items: [DASHBOARD_ITEM],
+  },
+  {
+    menutitle: "MAIN", // level 1
+    Items: [
+      {
+        // level 2
+        requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR, USER_ROLE.USER],
+        icon: <i className="bx bx-file-blank side-menu__icon"></i>,
+        type: "sub",
+        Name: "",
+        active: false,
+        selected: false,
+        title: "Event",
+        badge: "",
+        badgetxt: "",
+        class: " badge bg-secondary-transparent ms-2",
+        children: [
+          // {
+          //   requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR, USER_ROLE.USER],
+          //   path: PATH_NAME.EVENT_INCIDENT,
+          //   title: "Incident",
+          //   type: "link",
+          //   active: false,
+          //   selected: false,
+          // },
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR, USER_ROLE.USER],
+            path: PATH_NAME.EVENT_LOG,
+            title: "Log",
+            type: "link",
+            active: false,
+            selected: false,
+          },
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR, USER_ROLE.USER],
+            path: PATH_NAME.EVENT_PARSED_OBJECT,
+            title: "Parsed Log",
+            type: "link",
+            active: false,
+            selected: false,
+          },
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR, USER_ROLE.USER],
+            path: PATH_NAME.EVENT_EVENT,
+            title: "Event",
+            type: "link",
+            active: false,
+            selected: false,
+          },
+        ],
+      },
+      {
+        requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+        type: "link",
+        Name: "",
+        active: false,
+        selected: false,
+        title: "Investigate",
+        path: PATH_NAME.INVESTIGATE,
+      },
+      {
+        requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+        icon: <i className="bx bx-task side-menu__icon"></i>,
+        type: "sub",
+        Name: "",
+        active: false,
+        selected: false,
+        title: "Response",
+        badge: "",
+        badgetxt: "",
+        class: " badge bg-secondary-transparent ms-2",
+        children: [
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+            path: PATH_NAME.RESPONSE_FORWARDING_RULE,
+            title: "Forwarding Parsed Log",
+            type: "link",
+            active: false,
+            selected: false,
+          },
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+            path: PATH_NAME.RESPONSE_CUSTOM_SCRIPT,
+            title: "Custom Script",
+            type: "link",
+            active: false,
+            selected: false,
+          },
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+            path: PATH_NAME.RESPONSE_REFERENCE_SET,
+            title: "Reference Set (TI)",
+            type: "link",
+            active: false,
+            selected: false,
+          },
+        ],
+      },
+      {
+        requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+        icon: <i className="bx bx-error side-menu__icon"></i>,
+        type: "sub",
+        Name: "",
+        active: false,
+        selected: false,
+        title: "Management",
+        badge: "",
+        badgetxt: "",
+        class: " badge bg-secondary-transparent ms-2",
+        children: [
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+            type: "link",
+            title: "System",
+            active: false,
+            selected: false,
+            children: [
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_INFORMATION,
+                type: "link",
+                title: "System Information",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_MONITORING,
+                type: "link",
+                title: "Monitoring",
+                active: false,
+                selected: false,
+              },
+            ],
+          },
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+            type: "link",
+            title: "Management",
+            active: false,
+            selected: false,
+            children: [
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_CUSTOMER,
+                title: "Customer",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_PARSING_RULE,
+                title: "Log Parsing Rule",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_INCIDENT_RULE,
+                title: "Incident (Event) Rule",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                // level 3
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_MACHINE,
+                title: "Machine",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_AUDIT,
+                title: "Audit",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+            ],
+          },
+          // {
+          //   requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+          //   type: "link",
+          //   title: "Monitoring",
+          //   active: false,
+          //   selected: false,
+          //   isSplit: true,
+          //   children: [
+          //     {
+          //       // level 3
+          //       requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+          //       path: PATH_NAME.MANAGEMENT_MACHINE,
+          //       title: "Machine",
+          //       type: "link",
+          //       active: false,
+          //       selected: false,
+          //     },
+          //     {
+          //       requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+          //       path: PATH_NAME.MANAGEMENT_AUDIT,
+          //       title: "Audit",
+          //       type: "link",
+          //       active: false,
+          //       selected: false,
+          //     },
+          //   ],
+          // },
+          {
+            requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+            type: "link",
+            title: "Settings",
+            active: false,
+            selected: false,
+            children: [
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_USER,
+                icon: <i className="bx bx-error side-menu__icon"></i>,
+                title: "User",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_LOG_CONFIG,
+                title: "Log Config",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_LOG_RETENTION_PERIOD,
+                title: "Log Retention Period",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_INTEGRITY_CHECK,
+                title: "Integrity Check",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_BACKUP_RESTORE,
+                title: "Backup and Restore",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_EMAIL,
+                title: "Email",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_SYSTEM_SERVER,
+                title: "System Server (Mail)",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_MACHINE_TYPE,
+                title: "Log Source Type",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_SID_LIST,
+                title: "SID List",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_WIDGET,
+                title: "Widget",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_ENCRYPTION_KEY,
+                title: "Log Encryption Key",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_ENCRYPTION_PROFILE,
+                title: "Log Encryption Profile",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+
+              {
+                requireRoles: [USER_ROLE.ADMINISTRATOR, USER_ROLE.OPERATOR],
+                path: PATH_NAME.MANAGEMENT_FORWARDING_DESTINATION,
+                title: "Log Forwarding Destination",
+                type: "link",
+                active: false,
+                selected: false,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+const getChildrenCount = (item) => `${item.children.length}`;
+
+MENUITEMS.forEach((menu) => {
+  menu.Items.forEach((item) => {
+    if (item.children) {
+      item.badgetxt = getChildrenCount(item);
+    }
+  });
+});

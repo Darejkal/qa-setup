@@ -1,0 +1,13 @@
+.basic-table-header-wrapper {
+  font-size: 13.8px;
+  user-select: none;
+  &--can-sort {
+    cursor: pointer;
+  }
+  &_sort-icon {
+    opacity: 0.3;
+    &--is-sorted {
+      opacity: 1;
+    }
+  }
+}

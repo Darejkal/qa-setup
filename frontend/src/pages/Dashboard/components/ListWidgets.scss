@@ -1,0 +1,11 @@
+.list-widgets {
+  position: relative;
+  & .react-grid-item {
+    min-width: 280;
+    min-height: 350;
+    &.react-grid-placeholder {
+      margin-top: 40;
+      background-color: unset;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+// .custom-select {
+//     .Select2__control  {
+//         cursor: pointer !important;
+//     }
+// }
+.custom-status {
+    .custom-select {
+        .basic-single-select {
+            &:hover {
+                background-color: red;
+            }
+        }
+        .Select2__control  {
+            cursor: pointer !important;
+            &:hover {
+                background-color: #f0f0f0;
+            }
+        }
+        .basic-single-select {
+            &:hover {
+                background-color: #f0f0f0;
+            }
+        }
+    }
+}
+.custom-select {
+    .Select2__control  {
+        cursor: pointer !important;
+        &:hover {
+            background-color: #f0f0f0;
+        }
+    }
+    .basic-single-select {
+        &:hover {
+            background-color: #f0f0f0;
+        }
+    }
+}

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hbs-auth-service
+  labels:
+    app: hbs-auth-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hbs-auth-service
+  template:
+    metadata:
+      labels:
+        app: hbs-auth-service
+    spec:
+      imagePullSecrets:
+      - name: registry-auth
+      containers:
+      - name: hbs-auth-service
+        image: 192.168.3.9/hbs-auth-service/hbs-auth-service:tag
+        ports:
+        - containerPort: 1805
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hbs-auth-service
+spec:
+  selector:
+    app: hbs-auth-service
+  type: LoadBalancer
+  ports:
+  - protocol: TCP
+    port: 1805
+    targetPort: 1805

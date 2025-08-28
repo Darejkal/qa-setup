@@ -1,0 +1,12 @@
+.header {
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #ededed;
+}
+.footer {
+  font-size: 14px;
+  cursor: pointer;
+}
+.footer:hover {
+  font-weight: bold;
+}

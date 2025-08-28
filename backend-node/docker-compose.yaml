@@ -1,0 +1,9 @@
+version: '2'
+services:
+  svc:
+    container_name: lawqa-backend-node
+    build: .
+    ports:
+    - "30012:3003"
+    volumes:
+    - ./.env:/app/.env

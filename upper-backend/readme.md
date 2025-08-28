@@ -1,0 +1,1 @@
+rename .env.sample -> .env

@@ -1,0 +1,88 @@
+.tab-content {
+  overflow-y: auto;
+  height: auto;
+  // overflow-x: hidden;
+  // scrollbar-color: #5cbbd9 #e9f8fc;
+  // scrollbar-width: thin;
+  // ::-webkit-scrollbar {
+  //   width: 10px;
+  // }
+
+  // /* Track */
+  // ::-webkit-scrollbar-track {
+  //   background: #f1f1f1;
+  // }
+
+  // /* Handle */
+  // ::-webkit-scrollbar-thumb {
+  //   background: #888;
+  // }
+
+  // /* Handle on hover */
+  // ::-webkit-scrollbar-thumb:hover {
+  //   background: #555;
+  // }
+}
+.nav-tabs {
+  display: flex;
+  flex-wrap: nowrap; /* Mặc định các tab nằm ngang */
+  overflow-x: auto;
+}
+
+.nav-tabs .nav-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.nav-tabs .nav-link {
+  padding: 5px 15px;
+}
+
+.tab-content {
+  overflow-y: auto;
+  height: calc(100vh - 160px); /* Chiều cao mặc định */
+}
+
+/* Media query cho màn hình nhỏ (ví dụ: dưới 768px) */
+@media (max-width: 768px) {
+  .nav-tabs {
+    flex-direction: column; /* Chuyển tab sang dạng cột */
+    flex-wrap: wrap; /* Cho phép các tab xuống dòng nếu cần */
+    overflow-x: hidden; /* Ẩn thanh cuộn ngang */
+  }
+
+  .nav-tabs .nav-item {
+    flex: 1 0 auto; 
+    white-space: normal;
+  }
+
+  .tab-content {
+    height: auto;
+  }
+  
+}
+.scrollbar-custom {
+  overflow-y: auto;
+  height: calc(100% - 100px);
+  overflow-x: hidden;
+  scrollbar-color: #5cbbd9 #e9f8fc;
+  scrollbar-width: thin;
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+  }
+
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}

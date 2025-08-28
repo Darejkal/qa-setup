@@ -1,0 +1,2 @@
+const textUpdate = 'Updating...';
+export const ProgressStatusMap = (data) => data && data.state === 1 ? ({ ...data, device_name: textUpdate, mac_address: textUpdate, os_name: textUpdate, os_version: textUpdate, cpu: textUpdate, mem: textUpdate, disk: textUpdate }) : data;

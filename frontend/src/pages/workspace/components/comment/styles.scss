@@ -1,0 +1,16 @@
+.custom-comments {
+  .flex-fill {
+    span {
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .custom-link {
+      a {
+        color: #0c66e4;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

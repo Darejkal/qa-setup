@@ -1,0 +1,118 @@
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="/portal-style.css">
+</head>
+
+<body>
+    <section>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-12 col-lg-10">
+                    <div class="wrap d-md-flex">
+                        <div class="text-wrap p-4 p-lg-5 text-center d-flex align-items-center order-md-last">
+                            <div class="text w-100">
+                                <h2>PORTAL</h2>
+                                <p>Need help?</p>
+                                <a href="#" class="btn btn-white btn-outline-white">Contact</a>
+                            </div>
+                        </div>
+                        <div class="login-wrap p-4 p-lg-5">
+                            <div class="d-flex">
+                                <div class="w-100">
+                                    <h3 class="mb-4">Sign In</h3>
+                                </div>
+                            </div>
+                            <form id="login-form" class="signin-form">
+                                <div class="alert alert-danger" role="alert" id="errMsg" style="display: none;"></div>
+                                <div class="form-group mb-3">
+                                    <label class="label" for="name">Username</label>
+                                    <input type="text" class="form-control" placeholder="Username" name="username"
+                                        value="admin" required>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label class="label" for="password">Password</label>
+                                    <input type="password" class="form-control" placeholder="Password" name="password"
+                                        value="imip@1234" required>
+                                </div>
+
+                                <input type="hidden" name="response_type" value="code" />
+                                <input type="hidden" name="client_id" />
+                                <input type="hidden" name="redirect_uri" />
+                                <input type="hidden" name="code_challenge" />
+                                <input type="hidden" name="company" value="HBS" />
+
+                                <div class="form-group">
+                                    <button type="submit" class="form-control btn btn-primary submit px-3">Sign
+                                        In</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+<script>
+    (function () {
+        console.log('come to function');
+        const urlParams = new URLSearchParams(window.location.search);
+        ['client_id', 'redirect_uri', 'code_challenge'].forEach(type => {
+            const typeVal = urlParams.get(type);
+            if (typeVal === null) {
+                var errElement = document.getElementById('errMsg');
+                errElement.innerText = `${type} is missing in url`;
+                errElement.style.display = "block";
+
+                return;
+            }
+
+            const input = document.body.querySelector(`input[name=${type}]`);
+            input.value = typeVal;
+        })
+    }())
+
+    document.getElementById('login-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var xhr = new XMLHttpRequest();
+        var formData = new FormData(this);
+        var data = Array.from(formData.keys().map(key => encodeURIComponent(key) + '=' + encodeURIComponent(formData.get(key)))).join('&');
+
+        xhr.open('POST', '/auth/login', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.send(data);
+        var url = window.location.href;
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == XMLHttpRequest.DONE) {
+
+                const response = JSON.parse(xhr.responseText);
+
+                if (xhr.status == 200 && response.redirect_uri) {
+                    window.location.href = response.redirect_uri;
+                } else {
+                    var errElement = document.getElementById('errMsg');
+                    errElement.style.display = "block";
+
+                    if (response.error_description) {
+                        errElement.innerText = response.error_description;
+                    } else {
+                        errElement.innerText = response.error;
+                    }
+                }
+
+                console.log(xhr.response);
+            }
+        }
+    })
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dp-ui-new
+  labels:
+    app: dp-ui-new
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dp-ui-new
+  template:
+    metadata:
+      labels:
+        app: dp-ui-new
+    spec:
+      imagePullSecrets:
+      - name: aws-ecr
+      containers:
+      - name: dp-ui-new
+        image: 543300470803.dkr.ecr.ap-southeast-1.amazonaws.com/dp-ui:tag
+        ports:
+        - containerPort: 80
+        volumeMounts:
+            - name: config-volume
+              mountPath: /app/.env
+              subPath: config.yaml
+      volumes:
+        - name: config-volume
+          configMap:
+            name: cm-dp-ui     
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dp-ui-service-new
+spec:
+  selector:
+    app: dp-ui-new
+  type: LoadBalancer
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80

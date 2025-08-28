@@ -1,0 +1,55 @@
+.item-content {
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .item-label {
+    width: 90%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .item-icon {
+    display: none;
+  }
+}
+.item-content:hover {
+  .item-icon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    svg {
+      font-size: 20px;
+    }
+  }
+}
+
+.selected {
+  width: 400px;
+  padding: 10px 0 0 10px;
+  border-left: 1px solid #e0e0e0;
+}
+
+.group-history-name {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+.history-content-container {
+  max-height: 350px;
+}
+
+.menu-tree {
+  min-width: 200px;
+  width: 100%;
+  max-height: 50vh;
+  overflow: auto;
+  height: 100%;
+}
+
+.dialog-history-management {
+  z-index: 100000;
+}

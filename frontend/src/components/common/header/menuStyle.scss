@@ -1,0 +1,127 @@
+.activeDropdown {
+  font-size: 14px;
+  border-bottom: 2px solid #845adf;
+  background: #845adf1a;
+  // padding: 6.4px 16px;
+  border-radius: 5px 5px 0 0;
+  color: #845adf !important;
+  a#basic-nav-dropdown {
+    color: #845adf !important;
+    font-weight: bolder;
+  }
+  a {
+    &:hover {
+      color: #845adf !important;
+    }
+  }
+  button {
+    background: #845adf1a;
+    padding: 6.4px 16px;
+    border-radius: 10px 10px 0 0;
+    color: #845adf;
+  }
+}
+.font-weigh-bold {
+  a#basic-nav-dropdown {
+    font-weight: bolder !important;
+  }
+  .dropdown-menu {
+    a {
+      font-weight: 500 !important;
+    }
+  }
+}
+.border-radius-top {
+  border-radius: 5px 5px 0 0;
+  padding: 10px 16px;
+  border-bottom: 2px solid #845adf;
+}
+.custom-hover {
+  &:hover {
+    color: #845adf;
+  }
+}
+.nav-link {
+  color: #333335;
+  border-radius: #845adf;
+  font-size: 14px;
+  &.active {
+    background-color: #845adf1a;
+    color: #845adf;
+  }
+}
+.dropdown-toggle {
+  font-weight: bolder;
+}
+.dropdown-item {
+  font-weight: 400;
+}
+.dropdown-menu {
+  a {
+    &:hover {
+      color: #845adf !important;
+    }
+  }
+}
+
+.container {
+  // display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 1200px;
+  // display: grid;
+  // grid-template-columns: repeat(auto-fit, minmax(25%, 1fr)); /* Tự động điều chỉnh số cột */
+  // grid-gap: 10px; /* Khoảng cách giữa các item */
+}
+
+.item {
+  width: 25%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .item {
+    width: 50%;
+  }
+}
+.custom-menu {
+  .dropdown-menu {
+    display: flex;
+  }
+  .custom-menu_col {
+    .dropdown-item,
+    &:hover {
+      background: none;
+    }
+    li {
+      font-weight: bolder !important;
+      &:hover {
+        background: #845adf1a;
+        color: #845adf !important;
+      }
+    }
+    .dropdown-item {
+      padding: 8px 0 0 0;
+      span,
+      &:hover {
+        color: none;
+      }
+    }
+  }
+}
+.cus-hover {
+  padding: 8px 15px;
+  &:hover {
+    background: #845adf1a;
+    color: #845adf !important;
+    border-radius: 0;
+  }
+}
+.disable-hover {
+  pointer-events: none;
+  &:hover {
+    cursor: auto;
+    pointer-events: none;
+  }
+}

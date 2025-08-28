@@ -1,0 +1,89 @@
+services:
+  weaviate:
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "9087"
+      - --scheme
+      - http
+    image: semitechnologies/weaviate:1.23.9
+    ports:
+      - 9087:9087
+      # - 50051:50051
+    volumes:
+      - ./common/weaviate:/var/lib/weaviate
+    restart: unless-stopped
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
+      DEFAULT_VECTORIZER_MODULE: "none"
+      ENABLE_MODULES: ""
+      CLUSTER_HOSTNAME: "node1"
+      LIMIT_RESOURCES: "true"
+      DISK_USE_READONLY_PERCENTAGE: 95
+  main-rag:
+    build:
+      context: ./fastbackend
+      dockerfile: Dockerfile
+    ports:
+      - 8012:8000
+    volumes:
+      - ./fastbackend/src:/app/src
+    restart: unless-stopped
+    shm_size: 256m
+    entrypoint: ["poetry", "run", "python", "-m", "src.main"]
+    env_file: ./env/.env.dev
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:8000/v1/config"]
+    #   interval: 60s
+    #   timeout: 20s
+    #   retries: 3
+  main-rag-celery-worker:
+    build:
+      context: ./fastbackend
+    entrypoint: poetry run python -m celery -A src.worker.celery worker --loglevel=debug -P threads --autoscale=8,2
+    volumes:
+      - ./fastbackend/src:/app/src
+    depends_on:
+      - main-rag
+      - redis
+    env_file: "./env/.env.dev"
+  minio:
+    image: minio/minio:RELEASE.2024-10-02T17-50-41Z
+    volumes:
+      - ./common/minio/data1-1:/data1
+    env_file: ./env/.env.dev
+    command: server /data1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+  redis:
+    image: redis:7
+    # ports:
+    #   - 6379:6379
+    env_file: "./env/.env.dev"
+    volumes:
+      - ./common/redis-data:/data
+  mongo:
+    image: mongo:latest
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    volumes:
+      - ./common/mongo_data:/data/db
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - 8081:8081
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: admin
+      ME_CONFIG_MONGODB_URL: mongodb://root:admin@mongo:27017/
+      ME_CONFIG_BASICAUTH: false
+    depends_on:
+      - mongo

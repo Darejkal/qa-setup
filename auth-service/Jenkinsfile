@@ -1,0 +1,18 @@
+pipeline {
+      agent none
+      stages {
+          stage('Build Image and Deploy') {
+                agent {
+                  node {
+                      label 'lawqa-local'
+                      customWorkspace '/home/ubuntu/jenkins/lawqa-auth-service/'
+                  }
+	           }
+               steps {
+          	 sh "docker-compose up -d --build "
+                 }	
+             }      
+		           
+	
+  }
+}

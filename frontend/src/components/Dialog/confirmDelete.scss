@@ -1,0 +1,22 @@
+.confirm-delete-container {
+  z-index: 100001;
+}
+
+.swal2-cancel {
+  font-size: 0.85rem;
+  border-radius: 60px !important;
+  height: 36px;
+  padding-inline-start: 2.6rem;
+  background-color: #23b7e5;
+}
+
+.swal2-confirm {
+  font-size: 0.85rem;
+  border-radius: 60px !important;
+  height: 36px;
+  padding-inline-start: 2.6rem;
+}
+.swal2-container .swal2-icon.swal2-question {
+  color: #e6533c;
+  border-color: #e6533c;
+}

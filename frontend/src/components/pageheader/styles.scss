@@ -1,0 +1,10 @@
+.custom-path {
+  .mb-0 {
+    ol.breadcrumb {
+      margin-bottom: 0 !important;
+    }
+  }
+}
+.breadcrumb-item a:hover {
+  text-decoration: underline;
+}

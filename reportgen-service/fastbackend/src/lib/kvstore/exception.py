@@ -1,0 +1,2 @@
+class NoNodeError(Exception):
+    pass

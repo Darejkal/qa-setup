@@ -1,0 +1,374 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = []
+}
+model Notification {
+  notificationId String   @map("notification_id") @id @default(dbgenerated("(uuid_generate_v4())"))
+  title          String   @db.VarChar(200)
+  content        String   @db.VarChar(500)
+  entity         String?  @db.VarChar(50)
+  entityId      String?   @map("entity_id") @db.VarChar(50)
+  createdon      DateTime? @db.Timestamp(0)
+  createby      String    @default(dbgenerated("('00000000-0000-0000-0000-000000000000')"))
+  isRead         Boolean?  @map("is_read") @default(false)
+  notification_user NotificationUser[]
+  
+  @@map("notification")
+}
+
+model NotificationUser {
+  notificationUserId String @map("notification_user_id") @id @default(dbgenerated("(uuid())"))
+  notificationId      String @map("notification_id") @default(dbgenerated("('00000000-0000-0000-0000-000000000000')"))
+  userId              String @map("user_id")  @default(dbgenerated("('00000000-0000-0000-0000-000000000000')"))
+  isRead              Boolean?    @map("is_read") @default(false)
+  notification         Notification        @relation(fields: [notificationId], references: [notificationId], onDelete: Cascade, onUpdate: Restrict)
+  users                Users               @relation(fields: [userId], references: [userId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@index([notificationId], map: "notification_user_notification_FK")
+  @@index([userId], map: "notification_user_user_FK")
+  @@map("notification_user")
+}
+
+// #region HBSV2
+
+model GroupsGroups {
+  groupId            String  @map("group_id")
+  parentId           String  @map("parent_id")
+  
+  groupIdToGroups    Groups  @relation("groupIdToGroups", fields: [groupId], references: [groupId], onUpdate: Restrict)
+  parentIdToGroups   Groups  @relation("parentIdToGroups", fields: [parentId], references: [groupId], onUpdate: Restrict)
+
+  @@id([groupId, parentId])
+  @@index([groupId], name: "group_parents_groups_FK")
+  @@index([parentId], name: "group_parents_groups_FK_1")
+  @@map("groups_groups")
+}
+
+model GroupHierarchy {
+  groupId             String  @map("group_id")
+  ancestorId          String  @map("ancestor_id")
+  
+  groupIdToAncestors  Groups  @relation("groupIdToAncestors", fields: [groupId], references: [groupId], onUpdate: Restrict)
+  ancestorIdToGroups  Groups  @relation("ancestorIdToGroups", fields: [ancestorId], references: [groupId], onUpdate: Restrict)
+
+  @@id([groupId, ancestorId])
+  @@index([ancestorId], name: "group_hierarchy_groups_FK_1")
+  @@index([groupId, ancestorId], name: "group_hierarchy_unique")
+  @@map("group_hierarchy")
+}
+
+model Groups {
+  groupId               String          @map("group_id") @id @default(uuid()) // Use UUID as default
+  groupName             String          @map("group_name") @unique @db.VarChar(255)
+  groupDescription      String?         @map("group_description") @db.VarChar(1000)
+  
+  groupIdToGroups       GroupsGroups[]  @relation("groupIdToGroups")
+  groupIdToAncestors    GroupHierarchy[] @relation("groupIdToAncestors")
+  parentIdTogroups      GroupsGroups[]  @relation("parentIdToGroups")
+  ancestorIdToGroups    GroupHierarchy[] @relation("ancestorIdToGroups")
+  groupsRoles           GroupsRoles[]
+  usersGroups           UsersGroups[]
+
+  @@map("groups")
+}
+
+model PermissionDefinitions {
+  permission_id    String @id @default(dbgenerated("(uuid_generate_v4())"))
+  permission_name  String   @unique @db.VarChar(256)
+  permission_value BigInt   @default(0)
+
+  @@map("permission_definitions")
+}
+
+model Roles {
+  role_id      String @id @default(dbgenerated("(uuid_generate_v4())"))
+  role_name    String @db.VarChar(256)
+  allow       BigInt   @default(0)
+  deny        BigInt   @default(0)
+  sequenceId Int?   @default(0)
+  description String?
+  groupsRoles GroupsRoles[]
+  usersRoles  UsersRoles[]
+  features FeaturesRoles[] @relation("FeaturesRolesRoles")
+  permissions PermissionsRoles[] @relation("PermissionsRolesRoles")
+
+  @@map("roles")
+}
+
+model GroupsRoles {
+  role_id   String
+  groupId  String   @map("group_id")
+  groups   Groups   @relation(fields: [groupId], references: [groupId], onUpdate: Restrict)
+  roles    Roles    @relation(fields: [role_id], references: [role_id], onUpdate: Restrict)
+
+  @@id([role_id, groupId])
+  @@index([groupId], name: "roles_groups_groups_FK")
+  @@map("groups_roles")
+}
+
+model Users {
+  userId          String      @map("user_id") @id @default(uuid())
+  userName        String      @map("username") @unique @db.VarChar(50)
+  firstName       String      @map("first_name") @db.VarChar(50)
+  middleName      String?     @map("middle_name") @db.VarChar(50)
+  lastName        String      @map("last_name") @db.VarChar(50)
+  emailAddress     String?    @map("email_address") @db.VarChar(50)
+  phone           String?      @db.VarChar(25)
+  password        String      @db.VarChar(255)
+  isActivated     Int         @map("is_activated") @default(0)
+  isDeleted       Int         @map("is_deleted") @default(0)
+  isLocked        Int         @map("is_locked") @default(0)
+  loginAttempts   Int         @map("login_attempts") @default(0)
+  modifiedOn     DateTime    @map("modified_on") @default(now())
+  modifiedBy     BigInt?     @map("modified_by")
+  isSuperAdmin    Boolean?    @map("is_super_admin") @default(false)
+  resetToken      String?     @map("reset_token")  
+  picture         String?     @db.VarChar(500)
+
+  usersGroups     UsersGroups[]
+  usersRoles      UsersRoles[]
+  case_case_modifiedbyTousers Case[] @relation("case_modifiedbyTousers")
+  case_case_createdbyTousers  Case[] @relation("case_createdbyTousers")
+  caseAssign      CaseAssign[]
+  case_history    case_history[]
+  notification_user NotificationUser[]
+  userChatHistories UserChatHistory[] @relation("UserChatHistoryUser")
+  userFiles UserFiles[] @relation("UserFilesUser")
+
+  @@map("users")
+}
+
+model UsersRoles {
+  userId  String   @map("user_id")
+  role_id  String   @map("role_id")
+  
+  roles   Roles    @relation(fields: [role_id], references: [role_id], onUpdate: Restrict)
+  users   Users    @relation(fields: [userId], references: [userId], onUpdate: Restrict)
+
+  @@id([userId, role_id])
+  @@index([role_id], name: "users_roles_roles_FK")
+  @@map("users_roles")
+}
+
+model UsersGroups {
+  userId   String   @map("user_id")
+  groupId  String   @map("group_id")
+  groups   Groups   @relation(fields: [groupId], references: [groupId], onDelete: Cascade, onUpdate: Restrict)
+  users    Users    @relation(fields: [userId], references: [userId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([userId, groupId])
+  @@index([groupId], name: "users_groups_groups_FK")
+  @@index([userId], name: "users_groups_users_FK")
+  @@map("users_groups")
+}
+
+model Features {
+  id              BigInt        @id @default(autoincrement())
+  name             String     @unique(map: "features_unique") @db.VarChar(255)
+  description      String?   @db.Text
+  link      String?   @db.Text
+  features FeaturesRoles[] @relation("FeaturesRolesFeature")
+  subFeatures SubFeatures[] @relation("FeaturesMappingFeature")
+
+  @@map("features")
+}
+
+model SubFeatures {
+  id              BigInt        @id @default(autoincrement())
+  name             String     @db.VarChar(255)
+  description      String?   @db.Text
+  link      String?   @db.Text
+  featureId            BigInt @map("feature_id")
+  feature    Features        @relation("FeaturesMappingFeature", fields: [featureId], references: [id], onDelete: Cascade)
+
+  @@map("sub_features")
+}
+
+model FeaturesRoles {
+  roleId  String @map("role_id")
+  featureId BigInt @map("feature_id")
+  feature   Features              @relation("FeaturesRolesFeature", fields: [featureId], references: [id], onDelete: Cascade)
+  role    Roles               @relation("FeaturesRolesRoles", fields: [roleId], references: [role_id], onDelete: Cascade)
+
+  @@id([roleId, featureId])
+  @@map("features_roles")
+}
+
+model Customers {
+  customerId        String   @map("customer_id") @id @default(uuid())
+  customerName      String   @map("customer_name") @unique @db.VarChar(200)
+  databaseName      String   @map("database_name") @unique @db.VarChar(100)
+  databaseHost      String   @map("database_host") @db.VarChar(100)
+  databasePort      String   @map("database_port") @db.VarChar(6)
+  databaseUsername  String   @map("database_username") @db.VarChar(100)
+  databasePassword  String   @map("database_password") @db.VarChar(100)
+  contactInfo       String?  @map("contact_info") @db.VarChar(255)
+  organizationName  String?  @map("organization_name") @unique @db.VarChar(100)
+  subscription  String?  @map("subscription") @unique @db.VarChar(100)
+  adminEmailAddress  String?  @map("admin_email_address") @db.VarChar(50)
+
+  @@map("customers")
+}
+
+model CaseAssign {
+  caseAssignId String     @map("case_assign_id") @id @default(dbgenerated("(uuid_generate_v4())"))
+  assignType   Int        @map("assign_type")
+  caseId       Int        @map("case_id")
+  userId       String     @map("user_id")
+  createdOn    DateTime?  @map("createdon")
+  createdBy    String?    @map("createdby") @db.VarChar(50)
+  modifiedOn   DateTime?  @map("modifiedon")
+  modifiedBy   String?    @map("modifiedby") @db.VarChar(50)
+  case         Case       @relation(fields: [caseId], references: [caseId], onUpdate: Restrict)
+  users        Users      @relation(fields: [userId], references: [userId], onUpdate: Restrict)
+
+  @@index([caseId], name: "case_assign_case_FK")
+  @@index([userId], name: "case_assign_user_FK")
+  @@map("case_assign")
+}
+
+model case_history {
+  case_history_id   String   @id @default(dbgenerated("(uuid_generate_v4())"))
+  case_id          Int
+  case_name        String?   @db.VarChar(500)
+  case_name_old     String?  @db.VarChar(500)
+  summary         String?    @db.VarChar(1000)
+  summary_old      String?   @db.VarChar(1000)
+  description     String?    @db.Text
+  description_old  String?   @db.Text
+  status          Int?
+  status_old       Int?
+  priority        Int?
+  priority_old     Int?
+  createdon       DateTime?
+  createdby       String
+
+  case            Case       @relation(fields: [case_id], references: [caseId], onUpdate: Restrict)
+  users           Users?     @relation(fields: [createdby], references: [userId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([case_id], name: "case_history_case_FK")
+  @@index([createdby], name: "createdby_users_FK")
+}
+
+model Case {
+  caseId                       Int           @id @default(autoincrement()) @map("case_id")
+  caseName                     String?       @map("case_name") @db.VarChar(500)
+  summary                      String?       @db.VarChar(1000)
+  description                  String?       @db.Text
+  status                       Int
+  priority                     Int
+  createdon                    DateTime?     @db.Timestamp(0)
+  modifiedon                   DateTime?     @db.Timestamp(0)
+  closedby                     String?       @db.VarChar(50)
+  closedon                     DateTime?     @db.Timestamp(0)
+  point                        Int
+  code                         String?       @db.VarChar(50)
+  dueDate                      DateTime?     @map("due_date") @db.Timestamp(0)
+  createdby                    String?
+  modifiedby                   String?
+  users_case_modifiedbyTousers Users?        @relation("case_modifiedbyTousers", fields: [modifiedby], references: [userId], onDelete: Restrict, onUpdate: Restrict)
+  users_case_createdbyTousers  Users?        @relation("case_createdbyTousers", fields: [createdby], references: [userId], onDelete: Restrict, onUpdate: Restrict)
+  caseAssigns                  CaseAssign[]   
+  caseComments                 case_comment[] // Changed to camelCase
+  caseHistory                  case_history[] // Changed to camelCase
+
+  @@index([modifiedby], name: "case_modifiedby_users_FK")
+  @@index([createdby], name: "case_users_FK")
+  @@map("case")
+}
+
+model case_comment {
+  comment_id   BigInt    @id
+  caseId        Int       @default(0) @map("case_id")
+  comment_text String?   @db.Text
+  createdon    DateTime? @db.Timestamp(0)
+  createdby    String?   @db.VarChar(50)
+  modifiedon   DateTime? @db.Timestamp(0)
+  case          Case       @relation(fields: [caseId], references: [caseId], onUpdate: Restrict)
+
+  @@index([caseId], map: "case_comments_case_FK")
+}
+// #endregion HBSV2
+
+model OauthClients {
+  id            BigInt   @id @unique(map: "id") @default(autoincrement())
+  clientId      String   @map("client_id") @db.VarChar(32)
+  clientSecret  String   @map("client_secret") @db.VarChar(64)
+  redirectUri   String    @map("redirect_uri") @db.VarChar(255)
+  appName       String    @map("app_name") @db.VarChar(255)
+  createdOn     DateTime? @map("created_on") @db.Timestamp(0)
+  modifiedOn    DateTime? @map("modified_on") @db.Timestamp(0)
+
+  @@map("oauth_clients")
+}
+
+model UserChatHistory {
+  id  BigInt        @id @default(autoincrement())
+  userId  String?   @map("user_id")
+  key String?   @db.VarChar
+  message Json
+  timestamp     DateTime? @db.Timestamp(0)
+  isLike         Boolean?  @map("is_like") @default(false)
+
+  users   Users?    @relation("UserChatHistoryUser", fields: [userId], references: [userId], onUpdate: Restrict)
+
+  @@map("user_chat_history")
+}
+
+model task {
+  id               Int       @id @default(autoincrement())
+  name             String    @unique(map: "task_name_unique") @db.VarChar(255)
+  description      String?   @db.Text
+  action           String?   @db.Text
+  template         String?   @db.Text
+  configuration    String?   @db.Text
+  kb               kb[]      @relation("KBTask")
+}
+
+model kb {
+  id               Int       @id @default(autoincrement())
+  taskId           Int?      @map("task_id")
+  name             String    @unique(map: "kb_name_unique") @db.VarChar(255)
+  description      String?   @db.Text
+  task   task?     @relation("KBTask", fields: [taskId], references: [id], onDelete: Cascade)
+  userFiles UserFiles[] @relation("UserFilesKb")
+}
+
+model UserFiles {
+  id  BigInt        @id @default(autoincrement())
+  userId  String?   @map("user_id")
+  key String   @db.VarChar
+  kbId Int? @map("kb_id")
+  value Json
+  timestamp     DateTime? @db.Timestamp(0)
+
+  users   Users?    @relation("UserFilesUser", fields: [userId], references: [userId], onUpdate: Restrict)
+  kb   kb?    @relation("UserFilesKb", fields: [kbId], references: [id], onUpdate: Restrict)
+
+  @@map("user_files")
+}
+
+model Permission {
+  id               Int       @id @default(autoincrement())
+  name             String    @unique(map: "permission_name_unique") @db.VarChar(255)
+  description      String?   @db.Text
+  value            String    @db.VarChar(255)
+  permissionsRoles PermissionsRoles[] @relation("PermissionsRolesPermission")
+
+  @@map("permission")
+}
+
+model PermissionsRoles {
+  roleId  String @map("role_id")
+  permissionId Int @map("permission_id")
+  permission   Permission @relation("PermissionsRolesPermission", fields: [permissionId], references: [id], onDelete: Cascade)
+  role    Roles               @relation("PermissionsRolesRoles", fields: [roleId], references: [role_id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("permissions_roles")
+}

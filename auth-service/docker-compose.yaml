@@ -1,0 +1,9 @@
+version: '2'
+services:
+  svc:
+    container_name: lawqa-auth-service
+    build: .
+    ports:
+    - "30011:1806"
+    volumes:
+    - ./.env:/app/.env

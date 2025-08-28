@@ -1,0 +1,35 @@
+MIME = {
+    "text/csv": "csv",
+    "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+    "message/rfc822": "eml",
+    "application/epub+zip": "epub",
+    "image/gif": "gif",
+    "text/html": "html",
+    "image/x-citrix-jpeg": "jpeg",
+    "image/x-citrix-jpeg": "jpg",
+    "application/json": "json",
+    "audio/mpeg": "mp3",
+    "application/vnd.oasis.opendocument.text": "odt",
+    "application/pdf": "pdf",
+    "image/x-png": "png",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx",
+    "application/rtf": "rtf",
+    "image/tiff": "tiff",
+    "text/plain": "txt",
+    "text/markdown": "txt",
+    "audio/x-wav": "wav",
+    "application/vnd.ms-excel": "xls",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+}
+IMAGE_MIME = {
+    "image/x-png": "png",
+    "image/x-citrix-jpeg": "jpeg",
+    "image/x-citrix-jpeg": "jpg",
+}
+SHEET_MIME = {
+    "text/csv": "csv",
+    "application/vnd.ms-excel": "xls",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+    "application/vnd.oasis.opendocument.text": "odt",
+}

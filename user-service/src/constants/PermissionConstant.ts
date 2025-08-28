@@ -1,0 +1,18 @@
+const PERMISSIONS = Object.freeze({
+    READ_KB: 'READ_KB',
+    WRITE_KB: 'WRITE_KB',
+    READ_TASK: 'READ_TASK',
+    WRITE_TASK: 'WRITE_TASK',
+    READ_FILES: 'READ_FILES',
+    WRITE_FILES: 'WRITE_FILES',
+    READ_ROLES: 'READ_ROLES',
+    WRITE_ROLES: 'WRITE_ROLES',
+    READ_USERS: 'READ_USERS',
+    WRITE_USERS: 'WRITE_USERS'
+})
+
+const ROLES = Object.freeze({
+    ADMINISTRATOR: 'Administrator'
+})
+
+export { PERMISSIONS, ROLES }

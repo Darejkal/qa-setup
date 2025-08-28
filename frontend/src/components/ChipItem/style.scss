@@ -1,0 +1,21 @@
+.chip-item {
+  display: flex;
+  align-items: center;
+
+  .btn-close {
+    padding: 0px !important;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &_diplay-value {
+    float: right;
+    cursor: pointer;
+    font-size: 1rem;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,259 @@
+datasource db {
+  provider = "mysql"
+  url      = "mysql://root:imip@1234@192.168.3.7:3306/HBSV2"
+}
+
+model access_tokens {
+  id              BigInt              @id @unique(map: "id") @default(autoincrement()) @db.UnsignedBigInt
+  access_token    String?             @db.Text
+  user_id         Unsupported("uuid")
+  expire_at       DateTime?           @db.Timestamp(0)
+  created_on      DateTime?           @db.Timestamp(0)
+  modified_on     DateTime?           @db.Timestamp(0)
+  expire_at_utc_7 DateTime?           @db.Timestamp(0)
+  authenticator   String?             @db.VarChar(100)
+}
+
+model authorization_codes {
+  id             BigInt              @id @unique(map: "id") @default(autoincrement()) @db.UnsignedBigInt
+  code           String?             @db.Text
+  user_id        Unsupported("uuid")
+  client_id      String?             @db.Text
+  expire_at      DateTime?           @db.Timestamp(0)
+  created_on     DateTime?           @db.Timestamp(0)
+  modified_on    DateTime?           @db.Timestamp(0)
+  code_challenge String?             @db.Text
+}
+
+model bug {
+  bug_id                      Int                  @id @default(autoincrement())
+  bug_name                    String?              @db.VarChar(500)
+  summary                     String?              @db.VarChar(1000)
+  description                 String?              @db.Text
+  status                      Int                  @db.TinyInt
+  priority                    Int                  @db.TinyInt
+  createdon                   DateTime?            @db.DateTime(0)
+  modifiedon                  DateTime?            @db.DateTime(0)
+  closedby                    String?              @db.VarChar(50)
+  closedon                    DateTime?            @db.DateTime(0)
+  createdby                   Unsupported("uuid")?
+  modifiedby                  Unsupported("uuid")?
+  users_bug_modifiedbyTousers users?               @relation("bug_modifiedbyTousers", fields: [modifiedby], references: [user_id], onDelete: Restrict, onUpdate: Restrict, map: "bug_modifiedby_users_FK")
+  users_bug_createdbyTousers  users?               @relation("bug_createdbyTousers", fields: [createdby], references: [user_id], onDelete: Restrict, onUpdate: Restrict, map: "bug_users_FK")
+  bug_assign                  bug_assign[]         @ignore
+  bug_comment                 bug_comment[]
+  bug_history                 bug_history[]        @ignore
+
+  @@index([modifiedby], map: "bug_modifiedby_users_FK")
+  @@index([createdby], map: "bug_users_FK")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model bug_assign {
+  bug_assign_id Unsupported("uuid") @id @default(dbgenerated("(uuid())"))
+  assign_type   Int                 @db.TinyInt
+  bug_id        Int
+  user_id       Unsupported("uuid") @default(dbgenerated("('00000000-0000-0000-0000-000000000000')"))
+  createdon     DateTime?           @db.DateTime(0)
+  createdby     String?             @db.VarChar(50)
+  modifiedon    DateTime?           @db.DateTime(0)
+  modifiedby    String?             @db.VarChar(50)
+  bug           bug                 @relation(fields: [bug_id], references: [bug_id], onDelete: Cascade, onUpdate: Restrict, map: "bug_assign_bug_FK")
+  users         users               @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: Restrict, map: "bug_assign_user_FK")
+
+  @@index([bug_id], map: "bug_assign_bug_FK")
+  @@index([user_id], map: "bug_assign_user_FK")
+  @@ignore
+}
+
+model bug_comment {
+  comment_id   BigInt    @id
+  bug_id       Int       @default(0)
+  comment_text String?   @db.Text
+  createdon    DateTime? @db.DateTime(0)
+  createdby    String?   @db.VarChar(50)
+  modifiedon   DateTime? @db.DateTime(0)
+  bug          bug       @relation(fields: [bug_id], references: [bug_id], onUpdate: Restrict, map: "bug_comments_bug_FK")
+
+  @@index([bug_id], map: "bug_comments_bug_FK")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model bug_history {
+  bug_history_id  Unsupported("uuid")  @id @default(dbgenerated("(uuid())"))
+  bug_id          Int
+  bug_name        String?              @db.VarChar(500)
+  bug_name_old    String?              @db.VarChar(500)
+  summary         String?              @db.VarChar(1000)
+  summary_old     String?              @db.VarChar(1000)
+  description     String?              @db.Text
+  description_old String?              @db.Text
+  status          Int?                 @db.TinyInt
+  status_old      Int?                 @db.TinyInt
+  priority        Int?                 @db.TinyInt
+  priority_old    Int?                 @db.TinyInt
+  createdon       DateTime?            @db.DateTime(0)
+  createdby       Unsupported("uuid")?
+  bug             bug                  @relation(fields: [bug_id], references: [bug_id], onDelete: Cascade, onUpdate: Restrict, map: "bug_history_bug_FK")
+  users           users?               @relation(fields: [createdby], references: [user_id], onDelete: Restrict, onUpdate: Restrict, map: "createdby_users_FK")
+
+  @@index([bug_id], map: "bug_history_bug_FK")
+  @@index([createdby], map: "createdby_users_FK")
+  @@ignore
+}
+
+model customers {
+  customer_id       Unsupported("uuid") @id @default(dbgenerated("(uuid())"))
+  customer_name     String              @unique(map: "customers_unique") @db.VarChar(200)
+  database_name     String              @unique(map: "customers_unique_1") @db.VarChar(100)
+  database_host     String              @db.VarChar(100)
+  database_port     String              @db.VarChar(6)
+  database_username String              @db.VarChar(100)
+  database_password String              @db.VarChar(100)
+  contact_info      String?             @db.VarChar(255)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model group_hierarchy {
+  group_id                                   Unsupported("uuid")
+  ancestor_id                                Unsupported("uuid")
+  groups_group_hierarchy_group_idTogroups    groups              @relation("group_hierarchy_group_idTogroups", fields: [group_id], references: [group_id], onUpdate: Restrict, map: "group_hierarchy_groups_FK")
+  groups_group_hierarchy_ancestor_idTogroups groups              @relation("group_hierarchy_ancestor_idTogroups", fields: [ancestor_id], references: [group_id], onUpdate: Restrict, map: "group_hierarchy_groups_FK_1")
+
+  @@id([group_id, ancestor_id])
+  @@index([ancestor_id], map: "group_hierarchy_groups_FK_1")
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model group_parents {
+  group_id                               Unsupported("uuid")
+  parent_id                              Unsupported("uuid")
+  groups_group_parents_group_idTogroups  groups              @relation("group_parents_group_idTogroups", fields: [group_id], references: [group_id], onUpdate: Restrict, map: "group_parents_groups_FK")
+  groups_group_parents_parent_idTogroups groups              @relation("group_parents_parent_idTogroups", fields: [parent_id], references: [group_id], onUpdate: Restrict, map: "group_parents_groups_FK_1")
+
+  @@id([group_id, parent_id])
+  @@index([group_id], map: "group_parents_groups_FK")
+  @@index([parent_id], map: "group_parents_groups_FK_1")
+  @@ignore
+}
+
+model groups {
+  group_id                                            Unsupported("uuid") @id @default(dbgenerated("(uuid())"))
+  group_name                                          String              @unique(map: "groups_unique") @db.VarChar(255)
+  group_description                                   String?             @db.VarChar(1000)
+  allow                                               BigInt              @default(0) @db.UnsignedBigInt
+  deny                                                BigInt              @default(0) @db.UnsignedBigInt
+  group_hierarchy_group_hierarchy_group_idTogroups    group_hierarchy[]   @relation("group_hierarchy_group_idTogroups") @ignore
+  group_hierarchy_group_hierarchy_ancestor_idTogroups group_hierarchy[]   @relation("group_hierarchy_ancestor_idTogroups") @ignore
+  group_parents_group_parents_group_idTogroups        group_parents[]     @relation("group_parents_group_idTogroups") @ignore
+  group_parents_group_parents_parent_idTogroups       group_parents[]     @relation("group_parents_parent_idTogroups") @ignore
+  roles_groups                                        roles_groups[]      @ignore
+  users_groups                                        users_groups[]      @ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model notification {
+  notification_id Unsupported("uuid") @id @default(dbgenerated("(uuid())"))
+  title           String              @db.VarChar(200)
+  content         String              @db.VarChar(500)
+  entity          String?             @db.VarChar(50)
+  entity_id       String?             @db.VarChar(50)
+  createdon       DateTime?           @db.DateTime(0)
+  createdby       Unsupported("uuid") @default(dbgenerated("('00000000-0000-0000-0000-000000000000')"))
+  is_read         Boolean?            @default(dbgenerated("(b'0')")) @db.Bit(1)
+
+  @@ignore
+}
+
+model permission_definitions {
+  permission_id    Unsupported("uuid") @id @default(dbgenerated("(uuid())"))
+  permission_name  String              @unique(map: "permission_definitions_unique") @db.VarChar(256)
+  permission_value BigInt              @default(0) @db.UnsignedBigInt
+}
+
+model refresh_tokens {
+  id            BigInt              @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id       Unsupported("uuid")
+  token         String              @db.VarChar(255)
+  expire_at     DateTime            @db.Timestamp(0)
+  client_id     String?             @db.Text
+  created_on    DateTime?           @db.Timestamp(0)
+  modified_on   DateTime?           @db.Timestamp(0)
+  authenticator String?             @db.VarChar(100)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model roles {
+  role_id      Unsupported("uuid") @id @default(dbgenerated("(uuid())"))
+  role_name    String              @db.VarChar(256)
+  allow        BigInt              @default(0) @db.UnsignedBigInt
+  deny         BigInt              @default(0) @db.UnsignedBigInt
+  roles_groups roles_groups[]
+  users_roles  users_roles[]
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model roles_groups {
+  role_id  Unsupported("uuid")
+  group_id Unsupported("uuid")
+  groups   groups              @relation(fields: [group_id], references: [group_id], onUpdate: Restrict, map: "roles_groups_groups_FK")
+  roles    roles               @relation(fields: [role_id], references: [role_id], onUpdate: Restrict, map: "roles_groups_roles_FK")
+
+  @@id([role_id, group_id])
+  @@index([group_id], map: "roles_groups_groups_FK")
+  @@ignore
+}
+
+model users {
+  user_id                   Unsupported("uuid") @id @default(dbgenerated("(uuid())"))
+  username                  String              @unique(map: "User_UNIQUE") @db.VarChar(50)
+  first_name                String              @db.VarChar(50)
+  middle_name               String?             @db.VarChar(50)
+  last_name                 String              @db.VarChar(50)
+  email_address             String?             @db.VarChar(50)
+  phone                     String?             @db.VarChar(25)
+  password                  String              @db.VarChar(255)
+  is_activated              Int                 @default(0) @db.UnsignedTinyInt
+  is_deleted                Int                 @default(0) @db.UnsignedTinyInt
+  is_locked                 Int                 @default(0) @db.UnsignedTinyInt
+  login_attempts            Int                 @default(0) @db.UnsignedTinyInt
+  modified_on               DateTime            @default(now()) @db.DateTime(0)
+  modified_by               BigInt?             @db.UnsignedBigInt
+  is_super_admin            Boolean?            @default(false)
+  picture                   String?             @db.VarChar(500)
+  allow                     BigInt              @default(0) @db.UnsignedBigInt
+  deny                      BigInt              @default(0) @db.UnsignedBigInt
+  bug_bug_modifiedbyTousers bug[]               @relation("bug_modifiedbyTousers")
+  bug_bug_createdbyTousers  bug[]               @relation("bug_createdbyTousers")
+  bug_assign                bug_assign[]        @ignore
+  bug_history               bug_history[]       @ignore
+  users_groups              users_groups[]      @ignore
+  users_roles               users_roles[]       @ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model users_groups {
+  user_id  Unsupported("uuid")
+  group_id Unsupported("uuid")
+  groups   groups              @relation(fields: [group_id], references: [group_id], onDelete: Cascade, onUpdate: Restrict, map: "users_groups_groups_FK")
+  users    users               @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: Restrict, map: "users_groups_users_FK")
+
+  @@id([user_id, group_id])
+  @@index([group_id], map: "users_groups_groups_FK")
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model users_roles {
+  user_id Unsupported("uuid")
+  role_id Unsupported("uuid")
+  roles   roles               @relation(fields: [role_id], references: [role_id], onUpdate: Restrict, map: "users_roles_roles_FK")
+  users   users               @relation(fields: [user_id], references: [user_id], onUpdate: Restrict, map: "users_roles_users_FK")
+
+  @@id([user_id, role_id])
+  @@index([role_id], map: "users_roles_roles_FK")
+  @@ignore
+}

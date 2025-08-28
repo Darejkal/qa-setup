@@ -1,0 +1,72 @@
+export const MAX_LENGTH = 33;
+export const MIN_LENGTH = 3;
+
+export const MACHINE_COLUMNS = [
+  {
+    field: "machine_name",
+    headerName: "Machine Name",
+    headerAlign: "left",
+    align: "left",
+    minWidth: 100,
+    flex: 1,
+    filterable: false,
+    disableColumnMenu: true,
+    sortable: true,
+  },
+  {
+    field: "ip",
+    headerName: "IP",
+    headerAlign: "left",
+    align: "left",
+    minWidth: 100,
+    flex: 1,
+    filterable: false,
+    disableColumnMenu: true,
+    sortable: true,
+  },
+  {
+    field: "host_name",
+    headerName: "Host Name",
+    headerAlign: "left",
+    align: "left",
+    minWidth: 100,
+    flex: 1,
+    filterable: false,
+    disableColumnMenu: true,
+    sortable: true,
+  },
+  {
+    field: "ci",
+    headerName: "CI",
+    headerAlign: "left",
+    align: "left",
+    minWidth: 100,
+    flex: 1,
+    filterable: false,
+    disableColumnMenu: true,
+    sortable: true,
+  },
+  {
+    field: "encryption_profile_name",
+    headerName: "Encryption Profile",
+    headerAlign: "left",
+    align: "left",
+    minWidth: 100,
+    flex: 1,
+    filterable: false,
+    disableColumnMenu: true,
+    sortable: true,
+  },
+];
+
+export const MACHINE_DEFAULT = {
+  id: 0,
+  ip: "",
+  host_name: "",
+  ci: "",
+  machine_name: "",
+  customer_id: 1,
+  machine_type_id: null,
+  encryption_profile_id: null,
+  network_range: "",
+};

@@ -1,0 +1,159 @@
+.selection-autoComplete {
+  &__menu {
+    z-index: 1;
+  }
+  &__control {
+    border-color: var(--input-border) !important;
+    &:hover {
+      border-color: var(--input-border) !important;
+    }
+    &.is-focused {
+      border-color: var(--input-border) !important;
+      box-shadow: unset;
+    }
+    &.is-invalid {
+      border-color: var(--bs-form-invalid-border-color) !important;
+      &.is-focused {
+        box-shadow: 0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25);
+      }
+    }
+  }
+  &_helper-text {
+    display: block;
+    width: 100%;
+    margin-block-start: 0.25rem;
+    font-size: 0.875em;
+    color: var(--bs-form-invalid-color);
+  }
+}
+// .basic-single-select .Select2__control {
+//   border: none !important;
+// }
+// .basic-single-select .Select2__dropdown-indicator {
+//   display: none;
+// }
+
+.hover-2-edit-pencial {
+  display: none;
+}
+.hover-2-edit:hover {
+  cursor: pointer;
+  .hover-2-edit-pencial {
+    display: inline-block;
+  }
+}
+
+.custom-font-size {
+  &::before { 
+    font-size: 1.5em; 
+  }
+}
+.flex-direction-row {
+  .col-form-label {
+    display: flex;
+  }
+}
+.flex-row{
+  div {
+    display: flex;
+    flex-direction: row;
+  }
+}
+.form-control {
+  .add-scroll {
+    overflow-y: auto;
+    height: 200px;
+    overflow-x: hidden;
+    scrollbar-color: #5cbbd9 #e9f8fc;
+    scrollbar-width: thin;
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+  
+    /* Track */
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+    }
+  
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+  }
+}
+
+
+// ///////
+.row.mb-1.align-items-center { 
+  display: flex; 
+  align-items: center;
+}
+
+// .col-sm-2.col-form-label {
+//   width: 20% !important; 
+//   word-wrap: normal; 
+//   padding-right: 10px;
+// }
+.col-sm-2.col-form-label {
+  width: 20%; 
+  max-width: 20%;
+  word-wrap: normal;
+  overflow: hidden; 
+  text-overflow: ellipsis;
+  white-space: nowrap; 
+  padding-right: 10px;
+  cursor: default; 
+}
+
+.col-sm-2.col-form-label:hover {
+  cursor: pointer;
+}
+
+
+.tooltip-inner {
+  max-width: 200px; 
+  word-wrap: break-word;
+}
+
+.hover-2-edit { 
+  flex-grow: 1; 
+  max-width: 80%;
+}
+
+.hover-2-edit .input-group {
+  width: 100%; 
+}
+
+
+.hover-2-edit input[readonly] {
+
+  width: 100%;
+}
+
+
+.tooltip-inner {
+  max-width: 200px; 
+  word-wrap: break-word;
+}
+
+
+.custom-font-size {
+  font-size: 16px; 
+}
+
+
+@media (max-width: 767px) { 
+  .col-sm-2.col-form-label {
+      width: 100% !important;
+      margin-bottom: 5px; 
+  }
+
+  .hover-2-edit {
+      max-width: 100%;
+  }
+}

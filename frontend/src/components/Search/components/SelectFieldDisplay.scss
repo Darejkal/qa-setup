@@ -1,0 +1,13 @@
+.dialog-select-fields {
+  z-index: 10001;
+  .rodal-dialog {
+    height: 100vh !important;
+    width: 450px !important;
+    left: unset !important;
+    right: 0;
+    top: 0;
+  }
+}
+.parsed-object-select-fields-tooltip {
+  z-index: 10002;
+}

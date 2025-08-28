@@ -1,0 +1,9 @@
+version: '2'
+services:
+  svc:
+    container_name: lawqa-user-service
+    build: .
+    ports:
+    - "30010:3001"
+    volumes:
+    - ./.env:/app/.env

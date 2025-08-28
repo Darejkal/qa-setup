@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hbs-bug-management
+  labels:
+    app: hbs-bug-management
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hbs-bug-management
+  template:
+    metadata:
+      labels:
+        app: hbs-bug-management
+    spec:
+      imagePullSecrets:
+      - name: registry-auth
+      containers:
+      - name: hbs-bug-management
+        image: 192.168.3.9/bug-management/bug-management:tag
+        ports:
+        - containerPort: 3003
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hbs-bug-management
+spec:
+  selector:
+    app: hbs-bug-management
+  type: NodePort
+  ports:
+  - protocol: TCP
+    port: 3003
+    nodePort: 30003

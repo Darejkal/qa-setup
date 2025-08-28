@@ -1,0 +1,30 @@
+pipeline {
+      agent none
+      stages {
+          stage('Build Image') {
+                agent {
+                  node {
+                      label 'lawqa-local'
+                      customWorkspace '/home/ubuntu/jenkins/lawqa-frontend'
+                  }
+	           }
+               steps {
+          	 sh "docker build -t lawqa-frontend . "
+                 }	
+             }      
+		           
+	 stage('Deploy') {
+		agent {
+                  node {
+                      label 'lawqa-local'
+                       customWorkspace '/home/ubuntu/jenkins/lawqa-frontend'
+			  }
+		 }
+ 
+		steps {                       
+                  sh "docker container rm lawqa-frontend --force"
+		  sh "docker run -d --name lawqa-frontend -p 8091:80 lawqa-frontend"
+		}
+	}
+  }
+}

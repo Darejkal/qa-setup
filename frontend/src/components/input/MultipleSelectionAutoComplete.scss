@@ -1,0 +1,30 @@
+.multiple-selection-autoComplete {
+  .Select2 {
+    &__menu {
+      z-index: 1;
+    }
+    &__control {
+      border-color: var(--input-border) !important;
+      &:hover {
+        border-color: var(--input-border) !important;
+      }
+      &.is-focused {
+        border-color: var(--input-border) !important;
+        box-shadow: unset;
+      }
+      &.is-invalid {
+        border-color: var(--bs-form-invalid-border-color) !important;
+        &.is-focused {
+          box-shadow: 0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25) !important;
+        }
+      }
+    }
+    &_helper-text {
+      display: block;
+      width: 100%;
+      margin-block-start: 0.25rem;
+      font-size: 0.875em;
+      color: var(--bs-form-invalid-color);
+    }
+  }
+}

@@ -1,0 +1,96 @@
+.custom-form-check .form-check-input[disabled] {
+  background-color: #a7a7a7; /* Adjust this to your desired color */
+  border-color: #a7a7a7;
+}
+.modal-lg {
+  --bs-modal-width: 90% !important;
+}
+
+div[role="dialog"][aria-modal="true"]:nth-last-child(1) {
+  z-index: 1125;
+}
+.modal-backdrop.show:nth-last-child(2) {
+  z-index: 1100;
+}
+div[role="dialog"][aria-modal="true"]:nth-last-child(3) {
+  z-index: 1075;
+}
+.modal-backdrop.show:nth-last-child(4) {
+  z-index: 1050;
+}
+div[role="dialog"][aria-modal="true"]:nth-last-child(5) {
+  z-index: 1025;
+}
+.modal-backdrop.show:nth-last-child(6) {
+  z-index: 1000;
+}
+
+.custom-card {
+  &__body {
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-color: #5cbbd9 #e9f8fc;
+    scrollbar-width: thin;
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    /* Track */
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+    }
+
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+  }
+}
+
+.card-body {
+  position: relative; /* Thêm position relative cho card body */
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Đảm bảo overlay ở trên cùng card body */
+}
+// .loading-overlay {
+//   position: fixed; /* Hoặc absolute tùy theo bố cục của bạn */
+//   top: 0;
+//   left: 0;
+//   width: 100%;
+//   height: 100%;
+//   background-color: rgba(0, 0, 0, 0.5); /* Màu nền xám trong suốt */
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   z-index: 1000; /* Đảm bảo overlay ở trên cùng */
+// }
+
+.loading-spinner {
+  border: 4px solid #f3f3f3; /* Màu xám */
+  border-top: 4px solid #3498db; /* Màu xanh */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

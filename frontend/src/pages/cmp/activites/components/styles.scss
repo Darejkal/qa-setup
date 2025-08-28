@@ -1,0 +1,13 @@
+.custom-case-dialog {
+  .modal-body {
+    // max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #5cbbd9 #e9f8fc;
+  }
+  @media (max-height: 768px) {
+    .modal-body {
+      max-height: 60vh;
+    }
+  }
+}

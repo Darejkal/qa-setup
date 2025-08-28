@@ -1,0 +1,255 @@
+<html>
+
+<head>
+    <link rel="stylesheet" href="/bootstrap.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <section>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-12 col-lg-10">
+                    <div class="wrap d-md-flex">
+                        <div class="text-wrap p-4 p-lg-5 text-center d-flex align-items-center order-md-last">
+                            <div class="text w-100">
+                                <h2>WELCOME</h2>
+                                <p>Need help?</p>
+                                <a href="#" class="btn btn-white btn-outline-white">Contact</a>
+                            </div>
+                        </div>
+                        <div class="login-wrap p-4 p-lg-5">
+                            <div class="d-flex">
+                                <div class="w-100">
+                                    <h3 class="mb-4" id="title"></h3>
+                                </div>
+                            </div>
+                            <form id="login-form" class="signin-form">
+                                <div class="alert alert-danger" role="alert" id="errMsg" style="display: none;"></div>
+                                <div class="form-group mb-3">
+                                    <label class="label" for="name">Email</label>
+                                    <input type="text" class="form-control" placeholder="Email" id="email" name="email" required>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label class="label" for="password">Password</label>
+                                    <input type="password" class="form-control" placeholder="Password" id="password" name="password" required>
+                                </div>
+                                <!--
+                                    <div class="form-group mb-3">
+                                        <label class="label" for="company">Organization</label>
+                                        <input type="text" class="form-control" placeholder="Choose an unique name for your organization" id="company" name="company" required>
+                                    </div>
+                                -->
+                                <input type="hidden" id="company" name="company" />
+                                <input type="hidden" name="response_type" value="code" />
+                                <input type="hidden" name="client_id" />
+                                <input type="hidden" name="redirect_uri" />
+                                <input type="hidden" name="code_challenge" />
+                                <div style="float: left; margin-bottom: 10px;">
+                                    <input type="checkbox" id="rememberMe" name="rememberMe"> Remember me</input>
+                                </div>
+                                <div style="float: right; margin-bottom: 10px;">
+                                    <a href="#" id="forget-password" name="forget password" onclick='forgetPassword();'> forgot password?</a>
+                                </div>
+
+                                <button type="submit" class="form-control btn btn-primary submit px-3">Sign In</button>
+                            </form>
+                            <form id="forget-password-form" class="signin-form" style="display: none;">
+                                <div class="alert alert-danger" role="alert" id="errMsgForget" style="display: none;"></div>
+
+                                <div class="form-group mb-3">
+                                    <label class="label" for="forgetemail">Email</label>
+                                    <input type="text" class="form-control" placeholder="Email" id="forgetemail" name="email" required>
+                                </div>
+
+                                <!--
+                                    <div class="form-group mb-3">
+                                        <label class="label" for="company">Organization</label>
+                                        <input type="text" class="form-control" placeholder="Organization" id="forgetcompany" name="company" required>
+                                    </div>
+                                -->
+                                <div style="float: right; margin-bottom: 10px;">
+                                    <a href="" id="back-login" name="backlogin" > Return to Login Page</a>
+                                </div>
+                                <button type="submit" class="form-control btn btn-primary submit px-3">Reset Password</button>
+                            </form>
+                            <div id="request-successfully"class="" style="display: none;">
+                                <div class="d-flex">
+                                    <div class="w-100">
+                                        <h3 class="mb-4">Request has been sent. Please check your email</h3>
+                                    </div>
+                                </div>
+                                <div style="float: right; margin-bottom: 10px;">
+                                    <a href="" id="back-login" name="backlogin"> Return to Login Page</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+<script>
+    (function () {
+        console.log('come to function');
+        document.getElementById('title').innerHTML = 'Sign In';
+        document.getElementById('company').value = 'organizationone';    
+        //?client_id=7fab72ae3431add6280f1a6e1826996a&code_challenge=0CWpw_DRXt8_uwX-ROrH4cUELweTxG_GQyWfJEY5hEU&redirect_uri=https://portal.dp-dev.kyberint.com/authcallback
+
+        const urlParams = new URLSearchParams(window.location.search);
+        // ['client_id', 'redirect_uri', 'code_challenge', 'company'].forEach(type => {
+        ['client_id', 'redirect_uri', 'code_challenge'].forEach(type => {
+            const typeVal = urlParams.get(type);
+            if (typeVal === null) {
+                var errElement = document.getElementById('errMsg');
+                errElement.innerText = `${type} is missing in url`;
+                errElement.style.display = "block";
+
+                return;
+            }
+
+            const input = document.body.querySelector(`input[name=${type}]`);
+            input.value = typeVal;
+        })
+    }())
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+    
+    // Check if user data is stored in localStorage
+        if (localStorage.getItem('rememberMe') === 'true') {
+            document.getElementById('email').value = localStorage.getItem('email');
+            document.getElementById('password').value = localStorage.getItem('password');
+            const urlParams = new URLSearchParams(window.location.search);
+            const company = urlParams.get("company");
+            if (company) {
+                document.getElementById('company').value = company;
+            } else {
+                document.getElementById('company').value = localStorage.getItem('company');
+            }
+            document.getElementById('rememberMe').checked = true;
+        }
+    });
+
+    rememberMe = function(){
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('rememberMe').checked;
+        const company = document.getElementById('company').value;
+
+        if (rememberMe) {
+            // Store user data in localStorage
+            localStorage.setItem('email', email);
+            localStorage.setItem('password', password);
+            localStorage.setItem('rememberMe', true);
+            localStorage.setItem('company', company);
+        } else {
+            // Clear user data from localStorage
+            localStorage.removeItem('email');
+            localStorage.removeItem('password');
+            localStorage.removeItem('rememberMe');
+            localStorage.removeItem('company');
+        }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        rememberMe();
+
+        var xhr = new XMLHttpRequest();
+        var formData = new FormData(this);
+        var keysArray = Array.from(formData.keys());
+        var data = Array.from(keysArray.map(key => encodeURIComponent(key) + '=' + encodeURIComponent(formData.get(key)))).join('&');
+
+        xhr.open('POST', '/auth/login', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.send(data);
+        var url = window.location.href;
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == XMLHttpRequest.DONE) {
+
+                const response = JSON.parse(xhr.responseText);
+
+                if (xhr.status == 200 && response.redirect_uri) {
+                    window.location.href = response.redirect_uri;
+                } else {
+                    var errElement = document.getElementById('errMsg');
+                    errElement.style.display = "block";
+
+                    if (response.error_description) {
+                        errElement.innerText = response.error_description;
+                    } else {
+                        errElement.innerText = response.error;
+                    }
+
+                    if(response.err_code == "PasswordExpired" || response.err_code == "DefaultPassword"){
+                        setTimeout(function() {
+                            const email = document.getElementById('email').value;
+                            const company = document.getElementById('company').value;
+                            const currentURL = encodeURIComponent(window.location.href);
+                            window.location.href = "/auth/change-password?email=" + email + "&company="+ company + "&prev=" + currentURL;
+                        }, 1000);
+                    }
+                }
+
+                console.log(xhr.response);
+            }
+        }
+    })
+
+    document.getElementById('forget-password-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var xhr = new XMLHttpRequest();
+        var formData = new FormData(this);
+        var keysArray = Array.from(formData.keys());
+        var data = Array.from(keysArray.map(key => encodeURIComponent(key) + '=' + encodeURIComponent(formData.get(key)))).join('&');
+
+        xhr.open('POST', '/user/requestResetPassword', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.send(data);
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == XMLHttpRequest.DONE) {
+
+                if (xhr.readyState == XMLHttpRequest.DONE) {                
+                if (xhr.status == 200 ) {
+                    document.getElementById("request-successfully").style.display = "block";
+                    document.getElementById("forget-password-form").style.display = "none";
+                    document.getElementById("title").style.display = "none";
+                } else {
+                    const response = JSON.parse(xhr.responseText);
+
+                    console.log(response)
+                    var errElement = document.getElementById('errMsgForget');
+                    errElement.style.display = "block";
+
+                    errElement.innerText = response.error_description;
+                }
+
+                console.log(xhr.response);
+            }
+
+                console.log(xhr.response);
+            }
+        }
+    })
+
+    function forgetPassword() {
+
+        document.getElementById('title').innerHTML = 'Request Reset Password'
+        document.getElementById("login-form").style.display = "none";
+        document.getElementById("forget-password-form").style.display = "block";
+        const urlParams = new URLSearchParams(window.location.search);
+        // const company = urlParams.get("company");
+        // console.log(company);
+        // document.getElementById('forgetcompany').value = company;
+    }
+
+</script>
+</body>
+
+</html>

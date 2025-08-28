@@ -1,0 +1,92 @@
+.MuiDataGrid-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.MuiDataGrid-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: #fff;
+  z-index: 1;
+}
+.not-available-text {
+  color: red;
+}
+.subtitle {
+  color: #ababab;
+  font-size: 12px;
+  font-weight: bold;
+}
+.dialog-title {
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+}
+.delete-title {
+  color: red;
+  font-size: 14px;
+  font-weight: bold;
+}
+.cancel-button .css-1e6y48t-MuiButtonBase-root-MuiButton-root {
+  background: #ededed !important;
+  color: #000;
+  border-color: #ededed;
+  width: 80px;
+  height: 32px;
+}
+.custom-filter .css-ypiqx9-MuiDialogContent-root {
+  overflow-x: hidden;
+}
+.filter__content-form .css-dmmspl-MuiFormGroup-root {
+  border: 1px solid #ededed;
+  padding: 8px 16px;
+  overflow-y: auto;
+  flex-wrap: inherit;
+  -webkit-flex-wrap: inherit;
+  height: 200px;
+}
+.filter__content-form .css-y40ayo-MuiFormControl-root {
+  box-shadow: 2px 2px 2px #ededed;
+}
+
+.ruleAdd__title {
+  text-transform: uppercase;
+}
+.template-box {
+  overflow: auto;
+  height: 350px;
+  margin-top: 16px;
+  border: 1px solid #ededed;
+  border-radius: 5px;
+}
+.custom-menu-item {
+  width: 100%;
+  overflow: hidden;
+  position: relative !important;
+  display: inline-block !important;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+  color: #000;
+}
+.common-title,
+.common-title__sub,
+.common-title_tag {
+  font-size: 14px;
+  color: #000;
+  font-weight: bold;
+}
+.common-title__sub {
+  font-weight: 400;
+}
+.tag-filter,
+.common-title_tag {
+  width: auto;
+  height: 30px;
+  border: 1px solid #ededed;
+  border-radius: 10px;
+  background: #ededed;
+  padding: 3px;
+  display: flex;
+  font-size: 14px;
+}

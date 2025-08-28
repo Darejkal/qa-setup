@@ -1,0 +1,11 @@
+__pycache__/
+__pycache__
+tunnel/
+/env/.env*
+.env*
+/weaviate
+/minio
+/demo
+/common*
+dbthandler
+migrations
